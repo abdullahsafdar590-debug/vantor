@@ -1,0 +1,12 @@
+{
+  "appId": "com.vantor.coach",
+  "appName": "Vantor",
+  "webDir": "www",
+  "backgroundColor": "#0e0906",
+  "android": { "backgroundColor": "#0e0906" },
+  "ios": { "backgroundColor": "#0e0906", "contentInset": "never", "scheme": "Vantor" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1200, "launchAutoHide": true, "backgroundColor": "#0e0906", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#0e0906", "overlaysWebView": false }
+  }
+}
