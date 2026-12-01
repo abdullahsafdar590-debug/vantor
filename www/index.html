@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0906">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vantor">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Vantor</title>
 <script src="vendor/capacitor.js"></script>
 <script src="vendor/preferences.js"></script>
@@ -700,7 +708,7 @@ $('#resetYes').onclick=()=>{S=BLANK();save();try{localStorage.removeItem(LS)}cat
 /* ---------- AI coach ---------- */
 const chat=[];
 function ctx(){const p=S.profile,a=p.an;return'Client: '+(p.name||'client')+', '+(p.sex==='m'?'male':'female')+', '+p.age+' y, '+Math.round(p.h)+' cm, '+(Math.round(p.w*10)/10)+' kg, target '+(Math.round(p.tw*10)/10)+' kg. Goal: '+a.goal+'. Activity: '+p.act+'. Trains '+p.days+' days/week at '+p.place+', '+(p.exp==='int'?'intermediate':'beginner')+', workout time '+p.wtime+', wakes '+p.wake+', sleeps '+p.sleep+'. Food style: '+({desi:'Pakistani/desi home food',general:'international',veg:'vegetarian (eggs and dairy ok)'})[p.diet]+'. Avoids: '+(p.avoid||'nothing')+'. Health/injuries: '+(p.health||'none stated')+'. Daily targets: '+a.kcal+' kcal, '+a.protein+' g protein, '+a.carbs+' g carbs, '+a.fat+' g fat, '+a.water+' L water. BMI '+a.bmi.toFixed(1)+'.'}
-function rCoach(){if(NATIVE){rTips();return}const on=!!sample;$('#aiOff').classList.toggle('hidden',!S.ai);$('#aiState').textContent=S.ai?'Your plan is AI-personalized.':'';
+function rCoach(){if(NATIVE||!window.claude){rTips();return}const on=!!sample;$('#aiOff').classList.toggle('hidden',!S.ai);$('#aiState').textContent=S.ai?'Your plan is AI-personalized.':'';
   $('#noAi').textContent=on?'':'The AI coach works when this app is opened inside Claude. Your plan and tracking work everywhere.';
   $('#aiGen').disabled=!on;$('#cf').classList.toggle('hidden',!on);$('#sugg').classList.toggle('hidden',!on||chat.length>0);
   $('#sugg').innerHTML=['What should I eat before my workout?','I missed a workout — what now?','Healthy desi snacks?','Why am I not losing weight?'].map(q=>'<button type="button">'+esc(q)+'</button>').join('');
@@ -747,6 +755,7 @@ $('#aiGen').onclick=async()=>{if(!sample||busy)return;busy=true;const b=$('#aiGe
 
 /* ---------- boot ---------- */
 if(S.profile)start();else showOnb();
+if(!NATIVE&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(NATIVE){
   try{const SB=capacitorStatusBar.StatusBar;SB.setStyle({style:'DARK'}).catch(()=>{});SB.setBackgroundColor({color:'#0e0906'}).catch(()=>{})}catch(e){}
   try{capacitorApp.App.addListener('backButton',()=>{if($('#sheet').classList.contains('on'))closeSheet();else if(!$('#onb').classList.contains('hidden')){if(step>0){step--;showStep()}else if(S.profile)start('today');else capacitorApp.App.exitApp()}else if(cur!=='today')go('today');else capacitorApp.App.exitApp()})}catch(e){}
