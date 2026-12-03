@@ -1,5 +1,5 @@
 // Vantor offline cache — bump VERSION when the app changes
-const VERSION = 'vantor-v1';
+const VERSION = 'vantor-v2';
 const FILES = [
   "./",
   "apple-touch-icon.png",

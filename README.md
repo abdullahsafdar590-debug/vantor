@@ -120,3 +120,12 @@ Then rebuild in Android Studio / Xcode. New icon? Put a 1024×1024 PNG at `asset
 Every push to `main` builds a ready-to-install **Vantor.apk** on GitHub's servers.
 Download it from this repository's **Releases** page (or the Actions run's artifacts), open it on an
 Android phone and install. This is a test build — for the Play Store, build the signed `.aab` as described above.
+
+---
+
+## AI features (coach chat, photo calorie scan)
+
+Inside Claude, the AI features use Claude automatically. In the phone apps and the iPhone web app, each
+person connects their own free **Google Gemini API key** in the Coach tab (aistudio.google.com/apikey).
+The key is stored only on the device. For a public store launch, replace this with your own small server
+that holds one key, so users don't need their own — and update the privacy policy and the stores' data-safety forms.

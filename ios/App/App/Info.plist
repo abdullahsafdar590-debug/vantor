@@ -4,6 +4,10 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Vantor uses the camera so you can photograph a meal and estimate its calories.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Vantor opens your photos so you can pick a meal picture and estimate its calories.</string>
 	<key>UIUserInterfaceStyle</key>
 	<string>Dark</string>
 	<key>CFBundleDisplayName</key>
