@@ -1,5 +1,5 @@
 // Vantor offline cache — bump VERSION when the app changes
-const VERSION = 'vantor-v5';
+const VERSION = 'vantor-v6';
 const FILES = [
   "./",
   "apple-touch-icon.png",
@@ -29,12 +29,14 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const same = new URL(req.url).origin === self.location.origin;
+  if (!same) return;
   e.respondWith(
-    fetch(e.request).then(r => {
-      const copy = r.clone();
-      caches.open(VERSION).then(c => c.put(e.request, copy));
+    fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => {
+      if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
       return r;
-    }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('./')))
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('./')))
   );
 });
